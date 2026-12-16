@@ -78,21 +78,21 @@ def main() -> None:
         print_menu()
         try:
             choice = input("Select an option: ").strip()
+
+            if choice == "1":
+                handle_add(service)
+            elif choice == "2":
+                handle_remove(service)
+            elif choice == "3":
+                handle_show(service)
+            elif choice == "0":
+                print("Goodbye!")
+                break
+            else:
+                print("Error: Invalid menu option. Please choose 1, 2, 3, or 0.")
         except (EOFError, KeyboardInterrupt):
             print("\nExiting...")
             break
-
-        if choice == "1":
-            handle_add(service)
-        elif choice == "2":
-            handle_remove(service)
-        elif choice == "3":
-            handle_show(service)
-        elif choice == "0":
-            print("Goodbye!")
-            break
-        else:
-            print("Error: Invalid menu option. Please choose 1, 2, 3, or 0.")
 
 
 if __name__ == "__main__":
